@@ -1,0 +1,686 @@
+----------- FOR THE COMMON TABLE -----------
+
+<CommonTable columns={columns} data={filteredData} actions={actions}>
+  <div className="flex w-full flex-wrap items-center justify-end gap-3">
+    <input
+      className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+      placeholder="Search..."
+      value={search}
+      onChange={(event) => {
+        setSearch(event.target.value);
+        setCurrentPage(1);
+      }}
+    />
+    <select
+      className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+      value={status}
+      onChange={(event) => {
+        setStatus(event.target.value);
+        setCurrentPage(1);
+      }}
+    >
+      <option value="all">All statuses</option>
+      <option value="active">Active</option>
+    </select>
+  </div>
+</CommonTable>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------- LANDING PAGE -----------
+Landing Page
+import { Link } from "react-router-dom";
+import Icon from "../../Component/UI/Icons";
+import ScrollReveal from "../../Component/UI/ScrollReveal";
+import { buttonClasses } from "../../Component/UI/Button";
+
+const truckImg =
+  "https://routes-control.optiroutes.com/assets/hero-logistics-1-Avjo7hqM.jpg";
+const warehouseImg =
+  "https://ifa-forwarding.net/blog/wp-content/uploads/2025/11/warehouse-interior-with-forklifts-shelving.jpg";
+const portImg =
+  "https://gestion.pe/resizer/v2/BTM7H7O5X5AARGBHRZUK74Y7PI.jpg?auth=be4b8aeaf9bf83ea9b9035328536bcc2bb261e5562e82f71b0e0e8655536e527&height=1199&quality=75&smart=true&width=1800";
+
+const industries = [
+  ["Road transport", "Truck"],
+  ["Courier & parcel", "Package"],
+  ["Freight forwarding", "Ship"],
+  ["Warehouse & distribution", "Warehouse"],
+  ["Maritime & container", "Anchor"],
+  ["Air cargo", "Plane"],
+  ["Cold chain & pharma", "Thermometer"],
+  ["3PL logistics", "Boxes"],
+  ["Intermodal", "TrainFront"],
+  ["Last-mile delivery", "Bike"],
+  ["Manufacturing supply chain", "Factory"],
+];
+
+const capabilities = [
+  [
+    "Unified operations",
+    "Connect orders, shipments, fleet, warehouse and finance in one operating workspace.",
+    "Workflow",
+  ],
+  [
+    "Live physical visibility",
+    "Bring GPS, scanners, RFID and cold-chain telemetry into one control tower.",
+    "Radar",
+  ],
+  [
+    "AI-assisted decisions",
+    "Predict delays, surface exceptions and recommend actions under company policy.",
+    "Sparkles",
+  ],
+  [
+    "Branded customer experience",
+    "Deliver shipper, vendor and driver experiences under your own brand.",
+    "PanelsTopLeft",
+  ],
+];
+
+const MINI_BAR_HEIGHTS = ["35%", "62%", "45%", "85%", "58%", "100%", "74%"];
+const SIGNAL_LINE_HEIGHTS = ["30%", "55%", "80%", "100%"];
+const INSIGHT_BAR_HEIGHTS = [
+  "30%",
+  "42%",
+  "37%",
+  "55%",
+  "48%",
+  "68%",
+  "62%",
+  "76%",
+  "69%",
+  "83%",
+  "75%",
+  "96%",
+];
+
+function SectionTitle({ eyebrow, title, desc }) {
+  return (
+    <div className="max-w-[640px] mx-auto mb-[52px] text-center max-[600px]:mb-[35px]">
+      <span className="text-[14px] tracking-[1.35px] font-bold text-[#525f6d]">
+        {eyebrow}
+      </span>
+      <h2 className="text-[clamp(32px,4vw,46px)] tracking-[-1.8px] leading-[1.15] text-[#142d4e] my-[14px] max-[600px]:text-[32px]">
+        {title}
+      </h2>
+      <p className="text-[#738296] text-[14px] leading-[1.8] m-0">{desc}</p>
+    </div>
+  );
+}
+
+export default function LandingPage() {
+  return (
+    <div className="overflow-hidden">
+      <section className="max-w-[1440px] mx-auto min-h-[650px] pt-[88px] px-[58px] pb-[78px] grid grid-cols-[0.88fr_1.12fr] gap-[55px] items-center max-[1100px]:py-[65px] max-[1100px]:px-[38px] max-[1100px]:gap-[35px] max-[850px]:grid-cols-1 max-[850px]:pt-[65px] max-[850px]:px-[25px] max-[850px]:pb-[55px] max-[600px]:pt-[48px] max-[600px]:px-[20px] max-[600px]:pb-[42px]">
+        <div className="max-[850px]:max-w-[650px]">
+          <span className="inline-flex items-center gap-[9px] text-[#637c94] text-[14px] tracking-[1.35px] font-bold">
+            <i className="w-[7px] h-[7px] bg-[#1ba58c] rounded-full inline-block shadow-[0_0_0_4px_rgba(27,165,140,0.12)]" />{" "}
+            THE INTELLIGENT LOGISTICS OPERATING SYSTEM
+          </span>
+          <h1 className="text-[clamp(48px,5.4vw,72px)] leading-[1.04] tracking-[-3.7px] text-[#142d4e] mt-[24px] mb-[20px] font-extrabold max-[600px]:text-[49px]">
+            Move goods.
+            <br />
+            <em className="not-italic text-primary">Move business</em>
+            <br />
+            forward.
+          </h1>
+          <p className="text-[16px] leading-[1.8] text-[#68798c] max-w-[490px] mb-[28px] max-[600px]:text-[14px]">
+            One connected platform to orchestrate every shipment, fleet,
+            warehouse and financial workflow — with the visibility and
+            intelligence to stay ahead.
+          </p>
+          <div className="flex gap-[12px] flex-wrap">
+            <Link
+              className={buttonClasses({
+                variant: "primary",
+                size: "lg",
+                className: "max-[600px]:w-full",
+              })}
+              to="/register"
+            >
+              Explore ILOS <Icon name="ArrowUpRight" size={17} />
+            </Link>
+            <a
+              className={buttonClasses({
+                variant: "outline",
+                size: "lg",
+                className: "max-[600px]:w-full",
+              })}
+              href="#platform"
+            >
+              <Icon name="PlayCircle" size={17} /> Discover the platform
+            </a>
+          </div>
+          <div className="flex items-center gap-[13px] mt-[44px]">
+            <div className="flex pl-[4px]">
+              <span className="w-[29px] h-[29px] rounded-full border-2 border-white bg-[#dce7ef] text-[#284766] text-[14px] font-extrabold grid place-items-center -ml-[4px]">
+                O
+              </span>
+              <span className="w-[29px] h-[29px] rounded-full border-2 border-white bg-[#d7e9e6] text-[#284766] text-[14px] font-extrabold grid place-items-center -ml-[4px]">
+                F
+              </span>
+              <span className="w-[29px] h-[29px] rounded-full border-2 border-white bg-[#eee4d8] text-[#284766] text-[14px] font-extrabold grid place-items-center -ml-[4px]">
+                W
+              </span>
+            </div>
+            <div>
+              <b className="block text-[14px]">One operating picture</b>
+              <small className="block text-[14px] text-[#8592a0] mt-[3px]">
+                From first booking to final settlement
+              </small>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative min-w-0 pt-[10px] pr-0 pb-[20px] pl-[20px] max-[850px]:max-w-[680px] max-[850px]:w-full max-[850px]:mx-auto">
+          <div className="h-[455px] rounded-tl-[5px] rounded-tr-[42px] rounded-br-[5px] rounded-bl-[5px] overflow-hidden relative shadow-[0_24px_65px_rgba(22,48,76,0.17)] max-[1100px]:h-[390px] max-[600px]:h-[270px] max-[600px]:rounded-tr-[24px]">
+            <img
+              src={truckImg}
+              alt="Modern logistics distribution hub and truck fleet"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(17,44,72,0.04),rgba(14,37,61,0.24))]" />
+          </div>
+
+          <div className="absolute flex items-center gap-[11px] bg-white py-[13px] px-[16px] shadow-[0_12px_32px_rgba(22,44,70,0.15)] border border-[rgba(226,233,239,0.9)] rounded-[9px] top-[65px] -left-[30px] max-[600px]:-left-[5px] max-[600px]:top-[35px]">
+            <span className="w-[32px] h-[32px] grid place-items-center rounded-[8px] bg-[#e9f2f9] text-[#2b76b2]">
+              <Icon name="Navigation" size={16} />
+            </span>
+            <div>
+              <b className="block text-[14px]">Live fleet visibility</b>
+              <small className="block text-[14px] text-[#8491a0] mt-[3px]">
+                All active trips in one view
+              </small>
+            </div>
+            <span className="w-[7px] h-[7px] bg-[#1ba58c] rounded-full inline-block shadow-[0_0_0_4px_rgba(27,165,140,0.12)]" />
+          </div>
+
+          <div className="absolute flex items-center gap-[11px] bg-white py-[13px] px-[16px] shadow-[0_12px_32px_rgba(22,44,70,0.15)] border border-[rgba(226,233,239,0.9)] rounded-[9px] bottom-[50px] -right-[22px] max-[600px]:-right-[4px] max-[600px]:bottom-[25px]">
+            <div className="h-[30px] flex items-end gap-[3px]">
+              {MINI_BAR_HEIGHTS.map((height, idx) => (
+                <i
+                  key={idx}
+                  style={{ height }}
+                  className="w-[4px] rounded-[3px] bg-[#2b8b9d]"
+                />
+              ))}
+            </div>
+            <div>
+              <b className="block text-[14px]">Operational clarity</b>
+              <small className="block text-[14px] text-[#8491a0] mt-[3px]">
+                Every milestone connected
+              </small>
+            </div>
+          </div>
+
+          <div className="absolute bottom-[5px] left-[35px] bg-[#142d4e] text-white w-[94px] h-[94px] rounded-full flex flex-col items-center justify-center border-[5px] border-white max-[600px]:w-[75px] max-[600px]:h-[75px] max-[600px]:left-[10px]">
+            <span className="font-display font-extrabold text-[20px] max-[600px]:text-[16px]">
+              ILOS
+            </span>
+            <small className="text-center text-[14px] tracking-[1px] leading-[1.3] text-[#c2d5e7]">
+              CONTROL
+              <br />
+              THE FLOW
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-[1440px] mx-auto pt-[26px] px-[58px] pb-[34px] border-t border-[#edf1f4] flex items-center justify-between gap-[30px] max-[850px]:p-[24px] max-[600px]:block max-[600px]:py-[22px] max-[600px]:px-[20px]">
+        <span className="text-[14px] tracking-[1.4px] text-[#9aa5b0] font-bold">
+          BUILT FOR THE COMPLEXITY OF
+        </span>
+        <div className="flex gap-[clamp(20px,4vw,58px)] flex-wrap max-[850px]:gap-[20px] max-[600px]:mt-[15px] max-[600px]:gap-[14px]">
+          <b className="font-display font-extrabold text-[14px] tracking-[1px] text-[#8190a0]">
+            TRANSPORT
+          </b>
+          <b className="font-display font-extrabold text-[14px] tracking-[1px] text-[#8190a0]">
+            WAREHOUSING
+          </b>
+          <b className="font-display font-extrabold text-[14px] tracking-[1px] text-[#8190a0]">
+            FREIGHT
+          </b>
+          <b className="font-display font-extrabold text-[14px] tracking-[1px] text-[#8190a0]">
+            COURIER
+          </b>
+          <b className="font-display font-extrabold text-[14px] tracking-[1px] text-[#8190a0]">
+            3PL
+          </b>
+        </div>
+      </section>
+
+      <section
+        id="platform"
+        className="py-[105px] px-[max(38px,calc((100vw-1440px)/2))] bg-[#f6f8fa] max-[850px]:py-[75px] max-[850px]:px-[25px] max-[600px]:py-[65px] max-[600px]:px-[20px]"
+      >
+        <ScrollReveal>
+          <SectionTitle
+            eyebrow="THE PLATFORM"
+            title="One system. Every moving part."
+            desc="Replace fragmented tools and disconnected updates with one operational source of truth across your logistics business."
+          />
+        </ScrollReveal>
+        <div className="max-w-[1440px] mx-auto grid grid-cols-[1.35fr_0.8fr] gap-[18px] max-[850px]:grid-cols-1">
+          <ScrollReveal className="border border-[#e8edf1] bg-white rounded-[13px] overflow-hidden relative grid grid-cols-[0.92fr_1.08fr] min-h-[330px] max-[850px]:min-h-[290px] max-[600px]:grid-cols-1">
+            <div className="py-[35px] px-[28px]">
+              <span className="text-[14px] tracking-[1.35px] font-bold text-[#525f6d]">
+                01 / OPERATE
+              </span>
+              <h3 className="text-[22px] leading-[1.3] tracking-[-0.7px] text-[#173553] mt-[15px] mb-[12px]">
+                See the whole operation, not just the next task.
+              </h3>
+              <p className="text-[14px] text-[#748296] leading-[1.8]">
+                Coordinate orders, dispatch, vehicles, hubs and deliveries from
+                a shared workspace built around the real movement of goods.
+              </p>
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-[7px] text-[#2778b7] text-[14px] font-bold mt-[8px]"
+              >
+                Explore workspace <Icon name="ArrowUpRight" size={16} />
+              </Link>
+            </div>
+            <img
+              src={warehouseImg}
+              alt="Warehouse logistics operation"
+              className="h-full w-full object-cover max-[600px]:h-[190px]"
+            />
+          </ScrollReveal>
+
+          <ScrollReveal className="border rounded-[13px] overflow-hidden min-h-[280px] relative bg-[#142d4e] text-white py-[30px] px-[28px] border-[#142d4e]">
+            <span className="text-[14px] tracking-[1.35px] font-bold text-[#9db6ce]">
+              02 / CONNECT
+            </span>
+            <Icon name="RadioTower" size={28} />
+            <h3 className="text-[22px] leading-[1.3] tracking-[-0.7px] text-white max-w-[260px] mt-[15px] mb-[12px]">
+              From physical signals to actionable visibility.
+            </h3>
+            <p className="text-[14px] text-[#bdcad7] leading-[1.8]">
+              Bring GPS, barcode, RFID and sensor events into a consistent
+              shipment timeline.
+            </p>
+            <div className="flex gap-[6px] items-end h-[48px] mt-[25px]">
+              {SIGNAL_LINE_HEIGHTS.map((height, idx) => (
+                <i
+                  key={idx}
+                  style={{ height }}
+                  className="block w-[16px] rounded-t-[4px] bg-[#4c95c7] opacity-80"
+                />
+              ))}
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal className="border border-[#e8edf1] bg-white rounded-[13px] overflow-hidden relative col-span-full flex items-center justify-between py-[32px] px-[38px] min-h-[230px] max-[850px]:col-auto max-[600px]:block max-[600px]:p-[25px]">
+            <div className="max-w-[400px]">
+              <span className="text-[14px] tracking-[1.35px] font-bold text-[#525f6d]">
+                03 / INTELLIGENCE
+              </span>
+              <h3 className="text-[25px] leading-[1.3] tracking-[-0.7px] text-[#173553] mt-[15px] mb-[12px]">
+                Make the next decision with context.
+              </h3>
+              <p className="text-[14px] text-[#748296] leading-[1.8]">
+                Operational analytics and policy-governed AI help teams identify
+                risk, understand margins and act earlier.
+              </p>
+            </div>
+            <div className="w-[43%] py-[17px] px-[19px] border border-[#e8edf1] rounded-[9px] bg-[#fbfcfd] max-[600px]:w-full max-[600px]:mt-[20px]">
+              <div className="flex justify-between text-[14px] text-[#8090a0] tracking-[0.7px]">
+                <span>NETWORK PERFORMANCE</span>
+                <b className="text-[#159b87]">+18.6%</b>
+              </div>
+              <div className="h-[75px] flex items-end gap-[8px] mt-[12px] border-b border-[#e8edf1]">
+                {INSIGHT_BAR_HEIGHTS.map((height, idx) => (
+                  <i
+                    key={idx}
+                    style={{ height }}
+                    className="flex-1 bg-[#8ab8d9] rounded-t-[3px]"
+                  />
+                ))}
+              </div>
+              <small className="text-[14px] text-[#9aa5b0] block mt-[8px]">
+                Illustrative performance trend
+              </small>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      <section
+        id="capabilities"
+        className="py-[105px] px-[max(38px,calc((100vw-1440px)/2))] bg-white max-[850px]:py-[75px] max-[850px]:px-[25px] max-[600px]:py-[65px] max-[600px]:px-[20px]"
+      >
+        <ScrollReveal>
+          <SectionTitle
+            eyebrow="CONNECTED CAPABILITIES"
+            title="Designed around how logistics actually works."
+            desc="A shared operational core with configurable workflows for the way each business moves."
+          />
+        </ScrollReveal>
+        <div className="max-w-[1440px] mx-auto grid grid-cols-4 gap-[15px] max-[1100px]:grid-cols-2 max-[600px]:grid-cols-2 max-[600px]:gap-[9px]">
+          {capabilities.map(([title, desc, icon], i) => (
+            <ScrollReveal key={title}>
+              <article className="border border-[#e8edf1] rounded-[11px] py-[24px] px-[21px] min-h-[260px] relative transition-all duration-200 hover:-translate-y-[4px] hover:shadow-[var(--shadow)] hover:border-[#d7e3ed] max-[600px]:py-[17px] max-[600px]:px-[14px] max-[600px]:min-h-[250px]">
+                <span className="font-display font-bold text-[14px] text-[#9ca9b6] tracking-[1px]">
+                  0{i + 1}
+                </span>
+                <div className="w-[42px] h-[42px] rounded-[9px] bg-[#edf4f9] text-primary grid place-items-center mt-[25px] mb-[18px]">
+                  <Icon name={icon} size={21} />
+                </div>
+                <h3 className="text-[16px] tracking-[-0.3px] text-[#193753] mb-[10px] max-[600px]:text-[14px]">
+                  {title}
+                </h3>
+                <p className="text-[14px] leading-[1.8] text-[#7b8998] max-[600px]:text-[14px]">
+                  {desc}
+                </p>
+                <Icon
+                  name="ArrowUpRight"
+                  className="absolute right-[20px] bottom-[22px] text-[#8ea0b1]"
+                  size={18}
+                />
+              </article>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="industries"
+        className="py-[105px] px-[max(38px,calc((100vw-1440px)/2))] bg-[#f6f8fa] max-[850px]:py-[75px] max-[850px]:px-[25px] max-[600px]:py-[65px] max-[600px]:px-[20px]"
+      >
+        <ScrollReveal>
+          <SectionTitle
+            eyebrow="INDUSTRY CONFIGURABLE"
+            title="One foundation. Eleven ways to operate."
+            desc="Activate the workflows, terminology and capabilities your business needs — without splitting the product into separate systems."
+          />
+        </ScrollReveal>
+        <div className="max-w-[1440px] mx-auto grid grid-cols-[0.92fr_1.08fr] gap-[35px] items-stretch max-[850px]:grid-cols-1">
+          <div className="min-h-[500px] relative rounded-[12px] overflow-hidden max-[850px]:min-h-[300px] max-[600px]:min-h-[250px]">
+            <img
+              src={portImg}
+              alt="Aerial view of international shipping container port"
+              className="h-full w-full object-cover absolute inset-0"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_20%,rgba(15,40,66,0.84))]" />
+            <div className="absolute z-[1] bottom-[35px] left-[34px] text-white">
+              <span className="text-[14px] tracking-[1.5px] text-[#b6cee1] font-bold">
+                SHARED CORE
+              </span>
+              <b className="block font-display font-extrabold text-[31px] leading-[1.2] mt-[12px]">
+                Industry-ready
+                <br />
+                by design.
+              </b>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 content-center gap-x-[22px] gap-y-0 max-[600px]:grid-cols-1">
+            {industries.map(([name, icon], i) => (
+              <div
+                className="flex items-center gap-[10px] border-b border-[#e1e8ee] py-[16px] text-[#496075]"
+                key={name}
+              >
+                <span className="text-[14px] text-[#9caab7] w-[18px]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <Icon name={icon} size={18} className="text-[#3a7eaf]" />
+                <b className="text-[14px] font-semibold flex-1">{name}</b>
+                <Icon
+                  name="ArrowUpRight"
+                  size={16}
+                  className="text-[#aab5c0]"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="pricing"
+        className="py-[105px] px-[max(38px,calc((100vw-1440px)/2))] bg-white max-[850px]:py-[75px] max-[850px]:px-[25px] max-[600px]:py-[65px] max-[600px]:px-[20px]"
+      >
+        <ScrollReveal>
+          <SectionTitle
+            eyebrow="FLEXIBLE DELIVERY"
+            title="Built to scale with your operating model."
+            desc="A configurable platform for direct SaaS customers, white-label partners and dedicated enterprise deployments."
+          />
+        </ScrollReveal>
+        <div className="max-w-[1050px] mx-auto grid grid-cols-3 gap-[16px] max-[850px]:grid-cols-1">
+          {[
+            [
+              "Public SaaS",
+              "Start with a shared cloud workspace.",
+              "Self-serve onboarding",
+              "Usage-based entitlements",
+              "Standard support",
+            ],
+            [
+              "White-label partner",
+              "Bring your own brand and customer network.",
+              "Partner tenant hierarchy",
+              "Branded portals & domains",
+              "Partner-level billing",
+            ],
+            [
+              "Enterprise deployment",
+              "Dedicated control for complex operations.",
+              "Private cloud or on-premise",
+              "Advanced governance",
+              "Enterprise integrations",
+            ],
+          ].map((p, i) => (
+            <ScrollReveal key={p[0]}>
+              <article
+                className={`py-[30px] px-[26px] border rounded-[12px] ${
+                  i === 1
+                    ? "border-[#2d78b6] shadow-[0_10px_30px_rgba(40,119,184,0.1)] relative"
+                    : "border-[#e5ebf0]"
+                }`}
+              >
+                {i === 1 && (
+                  <span className="absolute right-[18px] -top-[10px] bg-primary text-white py-[5px] px-[9px] rounded-[4px] text-[14px] tracking-[0.8px] font-bold">
+                    FLEXIBLE PARTNER MODEL
+                  </span>
+                )}
+                <span className="text-[14px] tracking-[1.35px] font-bold text-[#525f6d]">
+                  0{i + 1} / DELIVERY MODEL
+                </span>
+                <h3 className="text-[21px] text-[#173553] mt-[17px] mb-[8px]">
+                  {p[0]}
+                </h3>
+                <p className="text-[14px] leading-[1.7] text-[#7b8998] min-h-[42px] max-[850px]:min-h-0">
+                  {p[1]}
+                </p>
+                <ul className="list-none p-0 mt-[23px] mb-[26px] grid gap-[13px]">
+                  {p.slice(2).map((x) => (
+                    <li
+                      key={x}
+                      className="flex gap-[9px] items-center text-[#596d80] text-[14px]"
+                    >
+                      <Icon
+                        name="Check"
+                        size={15}
+                        className="text-[#169b86]"
+                      />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  className={buttonClasses({
+                    variant: i === 1 ? "primary" : "outline",
+                    className: "w-full",
+                  })}
+                  to="/register"
+                >
+                  Get started <Icon name="ArrowUpRight" size={15} />
+                </Link>
+              </article>
+            </ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[#142d4e] text-white py-[75px] px-[max(38px,calc((100vw-1440px)/2))] flex items-center justify-between overflow-hidden min-h-[380px] max-[850px]:py-[60px] max-[850px]:px-[28px] max-[600px]:block max-[600px]:py-[55px] max-[600px]:px-[22px]">
+        <div>
+          <span className="text-[14px] tracking-[1.35px] font-bold text-[#a9c2d8]">
+            YOUR OPERATIONS, CONNECTED
+          </span>
+          <h2 className="text-[44px] leading-[1.1] tracking-[-1.8px] my-[15px] max-[600px]:text-[38px]">
+            Make every movement
+            <br />
+            count.
+          </h2>
+          <p className="text-[#c2d0dd] text-[14px] mb-[24px]">
+            Bring your logistics operation into one clear, connected system.
+          </p>
+          <Link
+            className={buttonClasses({ variant: "light", size: "lg" })}
+            to="/register"
+          >
+            Start with ILOS <Icon name="ArrowUpRight" size={17} />
+          </Link>
+        </div>
+
+        <div className="w-[340px] h-[280px] relative mr-[60px] max-[850px]:mr-0 max-[850px]:scale-[0.8] max-[600px]:mt-[25px] max-[600px]:mx-auto max-[600px]:mb-0 max-[600px]:scale-[0.72] max-[600px]:origin-top max-[600px]:h-[205px]">
+          <div className="absolute border border-[rgba(174,207,230,0.23)] rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[210px] h-[210px]" />
+          <div className="absolute border border-[rgba(174,207,230,0.23)] rounded-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[25deg] w-[310px] h-[270px]" />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[75px] h-[75px] bg-primary rounded-[20px] grid place-items-center shadow-[0_0_50px_rgba(49,133,190,0.4)]">
+            <Icon name="Boxes" size={34} />
+          </div>
+          <span className="absolute bg-[#1c4167] border border-[rgba(188,215,236,0.2)] py-[7px] px-[10px] rounded-[5px] text-[14px] tracking-[1px] text-[#dce9f4] top-0 left-[45%]">
+            ORDERS
+          </span>
+          <span className="absolute bg-[#1c4167] border border-[rgba(188,215,236,0.2)] py-[7px] px-[10px] rounded-[5px] text-[14px] tracking-[1px] text-[#dce9f4] -right-[10px] top-[46%]">
+            FLEET
+          </span>
+          <span className="absolute bg-[#1c4167] border border-[rgba(188,215,236,0.2)] py-[7px] px-[10px] rounded-[5px] text-[14px] tracking-[1px] text-[#dce9f4] bottom-[10px] left-[39%]">
+            FINANCE
+          </span>
+          <span className="absolute bg-[#1c4167] border border-[rgba(188,215,236,0.2)] py-[7px] px-[10px] rounded-[5px] text-[14px] tracking-[1px] text-[#dce9f4] -left-[10px] top-[46%]">
+            VISIBILITY
+          </span>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------- HEADER -----------
+import React from 'react'
+import { Link } from 'react-router-dom'
+import Icon from '../../UI/Icons'
+import { buttonClasses } from '../../UI/Button'
+
+const Header = () => {
+    return (
+        <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/60">
+            <header className="h-[78px] max-w-[1440px] mx-auto px-[38px] flex items-center justify-between border-b border-[#eff2f5] relative z-[5] max-[850px]:px-[22px] max-[600px]:h-[65px] max-[600px]:px-[16px]">
+                <Link
+                    to="/"
+                    className="font-display inline-flex items-center gap-[10px] font-extrabold text-[19px] tracking-[-0.6px] text-[var(--navy)]"
+                >
+                    <span className="w-[36px] h-[36px] rounded-[9px] bg-[var(--navy)] text-white grid place-items-center">
+                        <Icon name="Boxes" size={21} />
+                    </span>
+                    <span>
+                        ILOS
+                        <small className="block font-sans font-bold text-[14px] tracking-[1.2px] text-[#8795a5] mt-[1px]">
+                            INTELLIGENT LOGISTICS
+                        </small>
+                    </span>
+                </Link>
+
+                <nav className="flex gap-[34px] text-[#5e6e80] text-[14px] font-semibold max-[850px]:hidden">
+                    <a href="/#platform" className="hover:text-[var(--blue)]">
+                        Platform
+                    </a>
+                    <a href="/#industries" className="hover:text-[var(--blue)]">
+                        Industries
+                    </a>
+                    <a href="/#capabilities" className="hover:text-[var(--blue)]">
+                        Capabilities
+                    </a>
+                    <a href="/#pricing" className="hover:text-[var(--blue)]">
+                        Pricing
+                    </a>
+                </nav>
+
+                <div className="flex gap-[9px] items-center max-[850px]:ml-auto max-[850px]:mr-[12px]">
+                    <Link
+                        className={buttonClasses({
+                            variant: "ghost",
+                            size: "sm",
+                            className: "max-[600px]:hidden",
+                        })}
+                        to="/login"
+                    >
+                        Log in
+                    </Link>
+                    <Link
+                        className={buttonClasses({ variant: "primary", size: "sm" })}
+                        to="/register"
+                    >
+                        Get started <Icon name="ArrowUpRight" size={15} />
+                    </Link>
+                </div>
+
+                <button
+                    type="button"
+                    className="hidden border-0 bg-transparent max-[850px]:block"
+                    onClick={() => document.body.classList.toggle("menu-open")}
+                >
+                    <Icon name="Menu" />
+                </button>
+            </header>
+        </div>
+    )
+}
+
+export default Header
